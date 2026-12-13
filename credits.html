@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreditHistory — Кредиты</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🏦 CreditHistory</div>
+    <nav>
+        <a href="index.html">🏠 Главная</a>
+        <a href="clients.html">👤 Клиенты</a>
+        <a href="credits.html" class="active">💳 Кредиты</a>
+        <a href="history.html">⏰ История</a>
+        <a href="stats.html">📊 Статистика</a>
+    </nav>
+    <div class="user-menu">
+        <div class="name">👤 Иван Иванов ▾</div>
+        <div class="dropdown">
+            <a href="index.html" data-toast="Личный кабинет">Личный кабинет</a>
+            <a href="#" data-toast="Настройки">Настройки</a>
+            <a href="#" data-toast="Вы вышли из аккаунта (демо)">Выйти</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <h2 class="page-title">💳 Мои кредиты</h2>
+    <p class="subtitle">Здесь вы можете просмотреть информацию о своих кредитах</p>
+
+    <div class="card">
+        <h3>💳 Активный кредит</h3>
+        <p><span class="badge blue">Потребительский кредит</span> <span class="badge green">Активный</span></p>
+        <p style="margin-top:12px"><b>Сумма кредита:</b> 500 000 ₽</p>
+        <p><b>Остаток долга:</b> 320 000 ₽</p>
+        <p><b>Ежемесячный платёж:</b> 18 000 ₽</p>
+        <p><b>Дата платежа:</b> 30.06.2026</p>
+        <p style="margin-top:14px"><button class="btn" data-modal-open>Подробнее</button></p>
+    </div>
+
+    <div class="card">
+        <h3>📊 График платежей</h3>
+        <div class="progress"><div class="progress-bar" id="pay-progress" data-percent="64"></div></div>
+        <p>Осталось выплатить: 320 000 ₽</p>
+    </div>
+
+    <div class="card">
+        <h3>📋 История кредитов</h3>
+        <table>
+            <thead><tr><th>Дата</th><th>Тип кредита</th><th>Сумма</th><th>Статус</th></tr></thead>
+            <tbody>
+                <tr><td>15.06.2023</td><td>Потребительский кредит</td><td>500 000 ₽</td><td><span class="badge green">Активный</span></td></tr>
+                <tr><td>10.03.2021</td><td>Автокредит</td><td>800 000 ₽</td><td><span class="badge grey">Закрыт</span></td></tr>
+                <tr><td>20.08.2019</td><td>Ипотека</td><td>2 000 000 ₽</td><td><span class="badge grey">Закрыт</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div class="modal-overlay" id="credit-modal">
+    <div class="modal">
+        <h3 style="color:#1e3c72; margin-bottom:14px">Детали кредита</h3>
+        <p><b>Тип:</b> Потребительский кредит</p>
+        <p><b>Сумма:</b> 500 000 ₽</p>
+        <p><b>Остаток:</b> 320 000 ₽</p>
+        <p><b>Ставка:</b> 14,5% годовых</p>
+        <p><b>Срок:</b> 36 месяцев</p>
+        <p><b>Выплачено:</b> 180 000 ₽ из 500 000 ₽</p>
+        <p style="margin-top:18px">
+            <button class="btn yellow" id="btn-payoff">Досрочно погасить</button>
+            <button class="btn" data-modal-close style="background:#8a94a6">Закрыть</button>
+        </p>
+    </div>
+</div>
+
+<footer>🛡 Ваши данные защищены и используются только в целях безопасности</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
