@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreditHistory — Главная</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="home">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-logo">🏛</span><span>Credit<b>History</b></span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Показать меню">☰</button>
+  <nav id="mainNav"><a href="index.html" class="active">⌂ Главная</a><a href="clients.html">♟ Клиенты</a><a href="credits.html">▣ Кредиты</a><a href="history.html">◷ История</a><a href="statistics.html">▥ Статистика</a></nav>
+  <div class="client-picker"><span>Клиент:</span><select id="currentClient"></select></div>
+</header>
+
+<main>
+
+<div class="page-title">
+  <div class="title-icon">⌂</div>
+  <div>
+    <h1>Главная</h1>
+    <p>Обзор кредитного портфеля выбранного клиента.</p>
+  </div>
+</div>
+
+<div class="grid four">
+  <div class="stat-card"><span>👤</span><div><small>Клиент</small><h2 id="homeName">—</h2><p id="homeId">ID: —</p></div></div>
+  <div class="stat-card"><span>▣</span><div><small>Активных кредитов</small><h2 id="homeActive">0</h2><p>действующие договоры</p></div></div>
+  <div class="stat-card"><span>₽</span><div><small>Остаток долга</small><h2 id="homeDebt">0 ₽</h2><p>по активным кредитам</p></div></div>
+  <div class="stat-card"><span>◷</span><div><small>Платежей</small><h2 id="homePayments">0</h2><p>записей в истории</p></div></div>
+</div>
+<section class="panel"><h2>Данные клиента</h2>
+<div class="details-grid" id="homeDetails"></div>
+</section>
+<section class="panel"><h2>Кредиты клиента</h2>
+<div class="table-wrap" id="homeCredits"></div>
+</section>
+</main>
+
+<footer>CreditHistory — учебный проект. Данные хранятся в этом браузере.</footer>
+<script src="app.js"></script>
+</body>
+</html>

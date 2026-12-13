@@ -1,0 +1,238 @@
+/* ============================================================
+   CreditHistory — фирменное оформление сайта (вариант №22)
+   Палитра: тёмно-синий #082f70 / #102b50, синий #1769e8,
+   бирюза #36cfc9; статусы: зелёный / оранжевый / красный.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap');
+
+:root{
+  --navy:#102b50;
+  --deep:#082f70;
+  --blue:#1769e8;
+  --blue-dark:#0952c3;
+  --teal:#36cfc9;
+  --green:#18a058;
+  --orange:#f59f0a;
+  --red:#e03e3e;
+  --card:#ffffff;
+  --border:#cbd9eb;
+  --ink:#16305c;
+  --muted:#667d9e;
+  --radius:14px;
+  --shadow:0 6px 18px rgba(4,18,48,.18);
+  --shadow-lg:0 14px 34px rgba(4,18,48,.30);
+  --ease:.25s ease;
+  --font-head:'Montserrat','Segoe UI',Arial,sans-serif;
+  --font-body:'PT Sans',Arial,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:linear-gradient(135deg,#102b50 0%,#182a3d 55%,#080f1c 100%) fixed;
+  line-height:1.5;
+}
+::selection{background:var(--teal);color:#04223f}
+
+/* ---------- Шапка ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  min-height:78px;
+  background:rgba(8,47,112,.93);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;gap:22px;
+  padding:12px 3%;flex-wrap:wrap;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  box-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:var(--font-head);font-size:24px;font-weight:800;letter-spacing:.3px}
+.brand-logo{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  box-shadow:0 4px 12px rgba(23,105,232,.5);
+  transition:transform var(--ease);
+}
+.brand:hover .brand-logo{transform:rotate(-8deg) scale(1.06)}
+.brand b{color:var(--teal)}
+
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap}
+.topbar nav a{
+  color:#dbe7ff;text-decoration:none;padding:12px 15px;border-radius:9px;
+  font-size:15px;font-weight:700;font-family:var(--font-head);
+  transition:background var(--ease),color var(--ease),transform var(--ease);
+}
+.topbar nav a:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.topbar nav a.active{background:linear-gradient(135deg,var(--blue),#2f7ff0);color:#fff;box-shadow:0 4px 12px rgba(23,105,232,.45)}
+
+.nav-toggle{display:none;background:var(--blue);color:#fff;border:0;font-size:20px;border-radius:9px;padding:8px 14px;cursor:pointer;margin-left:auto}
+
+.client-picker{display:flex;align-items:center;gap:8px;margin-left:auto;color:#c7d7ef;font-size:14px}
+.client-picker select{
+  padding:9px 12px;border:0;border-radius:9px;font-size:14px;
+  background:#fff;color:var(--ink);font-family:var(--font-body);cursor:pointer;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.12);
+}
+
+/* ---------- Контент ---------- */
+main{max-width:1500px;margin:auto;padding:28px 3% 40px}
+
+.page-title{display:flex;align-items:center;gap:22px;margin:14px 0 26px;color:#fff}
+.title-icon{
+  width:74px;height:70px;border-radius:16px;display:grid;place-items:center;font-size:34px;flex:none;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 100%);
+  box-shadow:0 10px 26px rgba(23,105,232,.45), inset 0 1px 0 rgba(255,255,255,.25);
+  animation:pop .5s var(--ease) both;
+}
+.page-title h1{font-family:var(--font-head);font-size:34px;letter-spacing:.4px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.page-title p{color:#c7d7ef;font-size:16px}
+
+/* ---------- Сетки и карточки ---------- */
+.grid{display:grid;gap:16px;margin-bottom:20px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.stat-card,.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.stat-card{
+  padding:20px;display:flex;align-items:center;gap:16px;
+  border-top:3px solid var(--blue);
+  transition:transform var(--ease),box-shadow var(--ease);
+  animation:rise .5s var(--ease) both;
+}
+.stat-card:nth-child(2){animation-delay:.06s}
+.stat-card:nth-child(3){animation-delay:.12s}
+.stat-card:nth-child(4){animation-delay:.18s}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.stat-card>span{
+  width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:26px;flex:none;
+  background:linear-gradient(135deg,#e4efff,#d3ecff);color:var(--deep);
+}
+.stat-card small{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.6px}
+.stat-card h2{font-family:var(--font-head);font-size:23px;margin:6px 0;color:var(--navy)}
+.stat-card p{font-size:13px;color:#7486a0}
+
+.panel{padding:22px;margin-bottom:20px;position:relative;overflow:hidden;animation:rise .5s var(--ease) both}
+.panel::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--blue),var(--teal))}
+.panel>h2{font-family:var(--font-head);font-size:21px;margin-bottom:16px;color:var(--deep);padding-left:10px}
+.panel>h2::after{content:'';display:block;width:52px;height:3px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.panel .hint{font-size:13.5px;color:var(--muted);padding-left:10px}
+
+/* ---------- Данные клиента ---------- */
+.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:6px 0 2px}
+.details-grid p{line-height:1.55;color:#536d92;padding:9px 13px;background:#f4f8ff;border-radius:10px;border:1px solid #e3ecf8}
+.details-grid b{color:var(--deep)}
+
+/* ---------- Формы ---------- */
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin:14px 0 6px}
+.form-grid label{display:flex;flex-direction:column;gap:7px;font-size:14px;color:#536d92;font-weight:700}
+.form-grid input,.form-grid select{
+  width:100%;padding:12px;border:1.5px solid #c8d6e8;border-radius:9px;background:#fff;
+  font-size:15px;color:var(--ink);font-family:var(--font-body);
+  transition:border-color var(--ease),box-shadow var(--ease);
+}
+.form-grid input:focus,.form-grid select:focus{
+  outline:0;border-color:var(--blue);
+  box-shadow:0 0 0 4px rgba(23,105,232,.16);
+}
+
+/* ---------- Кнопки ---------- */
+.button{
+  border:0;border-radius:10px;cursor:pointer;
+  background:linear-gradient(135deg,var(--blue),#2f7ff0);
+  color:#fff;padding:12px 20px;font-size:15px;font-weight:700;font-family:var(--font-head);
+  box-shadow:0 6px 14px rgba(23,105,232,.4);
+  transition:transform var(--ease),box-shadow var(--ease),background var(--ease);
+}
+.button:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 10px 20px rgba(9,82,195,.45)}
+.button:active{transform:translateY(0)}
+.button.small{padding:8px 13px;font-size:13px}
+.button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.button.ghost{background:#fff;color:var(--deep);border:1.5px solid var(--blue);box-shadow:none}
+.button.ghost:hover{background:#eaf2ff}
+
+/* ---------- Таблицы ---------- */
+.table-wrap{width:100%;overflow-x:auto;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:12px 14px;border:1px solid #dce5ef;font-size:14px}
+th{
+  background:linear-gradient(180deg,#e8f1fb,#ddeaf8);
+  font-family:var(--font-head);font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--deep);
+}
+td{color:#60779b}
+tbody tr{transition:background var(--ease)}
+tbody tr:hover{background:#f0f6ff}
+
+.badge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:700;font-family:var(--font-head);white-space:nowrap}
+.badge.ok{background:#e2f6ea;color:#0e7a43;border:1px solid #bfe8cf}
+.badge.info{background:#e4efff;color:#0d54b8;border:1px solid #c6dcfb}
+.badge.bad{background:#fdeaea;color:#b32626;border:1px solid #f3c6c6}
+.badge.wait{background:#fdf3dd;color:#a2690a;border:1px solid #f2ddab}
+
+/* ---------- Прогресс и диаграммы ---------- */
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-left:10px}
+.progress-head b{font-family:var(--font-head);color:var(--deep);font-size:26px}
+.progress-head .paymentSummary{color:#536d92;font-size:14px}
+.progress-line{height:18px;border-radius:20px;background:#e2eaf4;overflow:hidden;margin:16px 0 6px;box-shadow:inset 0 2px 5px rgba(0,0,0,.08)}
+.progress-line div{
+  height:100%;width:0;border-radius:20px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+  transition:width .7s ease;
+  box-shadow:0 0 10px rgba(54,207,201,.55);
+}
+
+.bar-row{display:grid;grid-template-columns:200px 1fr 36px;align-items:center;gap:12px;margin:18px 0;font-size:14px}
+.bar-row>span{font-weight:700;color:var(--deep);text-align:right}
+.bar-bg{height:16px;background:#e6edf6;border-radius:15px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.07)}
+.bar-bg div{height:100%;border-radius:15px;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .7s ease}
+.bar-row>b{color:var(--navy);text-align:center;font-family:var(--font-head)}
+
+/* ---------- Подвал ---------- */
+footer{
+  text-align:center;color:#c5d5ec;padding:22px 16px 30px;font-size:13.5px;
+  border-top:1px solid rgba(255,255,255,.08);
+  background:rgba(4,15,32,.55);
+}
+
+/* ---------- Анимации ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Полоса прокрутки ---------- */
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:#2a4a7e;border-radius:8px}
+::-webkit-scrollbar-track{background:#0a1c36}
+
+/* ---------- Адаптивность ---------- */
+@media(max-width:1100px){
+  .four{grid-template-columns:repeat(2,1fr)}
+  .three{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .nav-toggle{display:block}
+  .topbar nav{display:none;flex-basis:100%;flex-direction:column;gap:4px;padding:8px 0 4px}
+  .topbar nav.open{display:flex}
+  .topbar nav a{padding:12px 14px}
+  .client-picker{margin-left:0;width:100%}
+  .page-title h1{font-size:26px}
+  .title-icon{width:58px;height:56px;font-size:27px}
+}
+@media(max-width:640px){
+  .four,.two,.three,.form-grid,.details-grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:minmax(0,1fr) 60px 34px}
+  .bar-row>span{text-align:left}
+  main{padding:20px 4% 32px}
+  .panel{padding:18px 16px}
+}

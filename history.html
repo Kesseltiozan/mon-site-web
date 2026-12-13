@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreditHistory — История кредитов</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="history">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-logo">🏛</span><span>Credit<b>History</b></span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Показать меню">☰</button>
+  <nav id="mainNav"><a href="index.html">⌂ Главная</a><a href="clients.html">♟ Клиенты</a><a href="credits.html">▣ Кредиты</a><a href="history.html" class="active">◷ История</a><a href="statistics.html">▥ Статистика</a></nav>
+  <div class="client-picker"><span>Клиент:</span><select id="currentClient"></select></div>
+</header>
+
+<main>
+
+<div class="page-title">
+  <div class="title-icon">◷</div>
+  <div>
+    <h1>История кредитов</h1>
+    <p>История кредитов и платежей выбранного клиента.</p>
+  </div>
+</div>
+<section class="panel"><h2>Общая информация</h2>
+<div class="details-grid" id="historyInfo"></div>
+</section>
+<section class="panel"><h2>Выполнение платежей</h2>
+
+<div class="progress-head"><b id="paymentPercent">0%</b><span class="paymentSummary" id="paymentSummary">Нет платежей</span></div>
+<div class="progress-line"><div id="paymentProgress"></div></div>
+</section>
+<section class="panel"><h2>➕ Добавить платеж</h2>
+
+<form id="paymentForm">
+  <div class="form-grid">
+    <label>Кредит<select name="creditId" id="paymentCredit"></select></label>
+    <label>Дата<input type="date" name="date" required></label>
+    <label>Операция
+      <select name="operation">
+        <option>Платеж</option>
+        <option>Досрочное погашение</option>
+        <option>Просрочка</option>
+      </select></label>
+    <label>Сумма (₽)<input type="number" name="amount" min="0" step="100" required placeholder="18000"></label>
+    <label>Статус
+      <select name="status">
+        <option>Выполнен</option>
+        <option>Ожидается</option>
+        <option>Просрочен</option>
+      </select></label>
+    <label>Описание<input name="description" placeholder="Ежемесячный платеж"></label>
+    <label>&nbsp;<button class="button">Добавить платеж</button></label>
+  </div>
+</form>
+</section>
+<section class="panel"><h2>История платежей</h2>
+<div class="table-wrap" id="paymentsTable"></div>
+</section>
+<section class="panel"><h2>История кредитов</h2>
+<div class="table-wrap" id="historyCredits"></div>
+</section>
+</main>
+
+<footer>CreditHistory — учебный проект. Данные хранятся в этом браузере.</footer>
+<script src="app.js"></script>
+</body>
+</html>

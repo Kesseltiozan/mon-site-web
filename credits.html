@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreditHistory — Кредиты клиента</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="credits">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-logo">🏛</span><span>Credit<b>History</b></span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Показать меню">☰</button>
+  <nav id="mainNav"><a href="index.html">⌂ Главная</a><a href="clients.html">♟ Клиенты</a><a href="credits.html" class="active">▣ Кредиты</a><a href="history.html">◷ История</a><a href="statistics.html">▥ Статистика</a></nav>
+  <div class="client-picker"><span>Клиент:</span><select id="currentClient"></select></div>
+</header>
+
+<main>
+
+<div class="page-title">
+  <div class="title-icon">💳</div>
+  <div>
+    <h1>Кредиты клиента</h1>
+    <p>Добавляйте кредиты выбранному клиенту.</p>
+  </div>
+</div>
+<section class="panel"><h2>➕ Добавить кредит</h2>
+
+<form id="creditForm">
+  <div class="form-grid">
+    <label>Тип кредита
+      <select name="type">
+        <option>Потребительский кредит</option>
+        <option>Ипотека</option>
+        <option>Автокредит</option>
+        <option>Кредитная карта</option>
+      </select></label>
+    <label>Сумма (₽)<input type="number" name="amount" min="0" step="100" required placeholder="500000"></label>
+    <label>Остаток долга (₽)<input type="number" name="balance" min="0" step="100" required placeholder="320000"></label>
+    <label>Срок (месяцев)<input type="number" name="term" min="1" max="600" required placeholder="36"></label>
+    <label>Дата выдачи<input type="date" name="date" required></label>
+    <label>&nbsp;<button class="button">Добавить кредит</button></label>
+  </div>
+</form>
+</section>
+<section class="panel"><h2>Кредиты выбранного клиента</h2>
+<div class="table-wrap" id="creditsTable"></div>
+</section>
+</main>
+
+<footer>CreditHistory — учебный проект. Данные хранятся в этом браузере.</footer>
+<script src="app.js"></script>
+</body>
+</html>
