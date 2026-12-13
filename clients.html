@@ -1,57 +1,53 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CreditHistory — Клиенты</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreditHistory — Статистика</title>
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
-
-<header>
-    <div class="logo">🏦 CreditHistory</div>
-    <nav>
-        <a href="index.html">🏠 Главная</a>
-        <a href="clients.html" class="active">👤 Клиенты</a>
-        <a href="credits.html">💳 Кредиты</a>
-        <a href="history.html">⏰ История</a>
-        <a href="stats.html">📊 Статистика</a>
-    </nav>
-    <div class="user-menu">
-        <div class="name">👤 Иван Иванов ▾</div>
-        <div class="dropdown">
-            <a href="index.html" data-toast="Личный кабинет">Личный кабинет</a>
-            <a href="#" data-toast="Настройки">Настройки</a>
-            <a href="#" data-toast="Вы вышли из аккаунта (демо)">Выйти</a>
-        </div>
-    </div>
+<body data-page="statistics">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-logo">🏛</span><span>Credit<b>History</b></span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Показать меню">☰</button>
+  <nav id="mainNav"><a href="index.html">⌂ Главная</a><a href="clients.html">♟ Клиенты</a><a href="credits.html">▣ Кредиты</a><a href="history.html">◷ История</a><a href="statistics.html" class="active">▥ Статистика</a></nav>
+  <div class="client-picker"><span>Клиент:</span><select id="currentClient"></select></div>
 </header>
 
 <main>
-    <h2 class="page-title">👤 Клиенты</h2>
-    <p class="subtitle">Управление информацией о клиентах банка</p>
 
-    <div class="card">
-        <div class="search-box">
-            <input type="search" id="client-search" placeholder="🔍 Поиск клиента по имени...">
-        </div>
-        <table id="clients-table">
-            <thead>
-                <tr><th>ID</th><th>ФИО</th><th>Телефон</th><th>Кредитов</th><th>Рейтинг</th><th>Статус</th></tr>
-            </thead>
-            <tbody>
-                <tr><td>100245</td><td>Иванов Иван</td><td>+7 (900) 123-45-67</td><td>2</td><td>780</td><td><span class="badge green">Активный</span></td></tr>
-                <tr><td>100246</td><td>Петров Алексей</td><td>+7 (900) 234-56-78</td><td>1</td><td>720</td><td><span class="badge green">Активный</span></td></tr>
-                <tr><td>100247</td><td>Сидорова Мария</td><td>+7 (900) 345-67-89</td><td>1</td><td>610</td><td><span class="badge red">Просрочено</span></td></tr>
-                <tr><td>100248</td><td>Кузнецов Дмитрий</td><td>+7 (900) 456-78-90</td><td>3</td><td>750</td><td><span class="badge green">Активный</span></td></tr>
-                <tr><td>100249</td><td>Смирнова Анна</td><td>+7 (900) 567-89-01</td><td>0</td><td>690</td><td><span class="badge grey">Нет кредитов</span></td></tr>
-            </tbody>
-        </table>
-    </div>
+<div class="page-title">
+  <div class="title-icon">▥</div>
+  <div>
+    <h1>Статистика</h1>
+    <p>Общая статистика по всем клиентам и кредитам банка.</p>
+  </div>
+</div>
+
+<div class="grid four">
+  <div class="stat-card"><span>👥</span><div><small>Клиентов</small><h2 id="statClients">0</h2><p>в системе</p></div></div>
+  <div class="stat-card"><span>▣</span><div><small>Активных кредитов</small><h2 id="statActive">0</h2><p>по всем клиентам</p></div></div>
+  <div class="stat-card"><span>✔</span><div><small>Закрытых кредитов</small><h2 id="statClosed">0</h2><p>полностью погашено</p></div></div>
+  <div class="stat-card"><span>₽</span><div><small>Сумма кредитов</small><h2 id="statAmount">0 ₽</h2><p>выдано всего</p></div></div>
+</div>
+<section class="panel"><h2>Кредиты по типам</h2>
+<div id="creditStats"></div>
+</section>
+<section class="panel"><h2>Платежи</h2>
+
+<div id="paymentStats"></div>
+<div class="progress-head"><b id="allPercent">0%</b><span class="paymentSummary">доля выполненных платежей</span></div>
+<div class="progress-line"><div id="allProgress"></div></div>
+</section>
+<section class="panel"><h2>Последние операции</h2>
+<div class="table-wrap" id="recentTable"></div>
+</section>
+<section class="panel"><h2>Сброс данных</h2><p class="hint">Удаляет все добавленные записи и восстанавливает демо-набор.</p>
+<button class="button ghost" id="resetBtn">Сбросить данные до начальных</button>
+</section>
 </main>
 
-<footer>© 2026 CreditHistory — Все права защищены</footer>
-
-<script src="script.js"></script>
+<footer>CreditHistory — учебный проект. Данные хранятся в этом браузере.</footer>
+<script src="app.js"></script>
 </body>
 </html>
