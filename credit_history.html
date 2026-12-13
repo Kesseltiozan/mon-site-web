@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreditHistory — Управляйте своей кредитной историей</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1a2340; --muted:#6b7392;
+  --primary:#2f54eb; --primary-dark:#1d39c4; --accent:#36cfc9;
+  --green:#52c41a; --red:#f5222d; --orange:#faad14;
+  --shadow:0 6px 24px rgba(26,35,64,.08); --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.header-inner{max-width:1150px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+.logo{font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--primary)}
+nav{display:flex;gap:6px}
+nav a{padding:8px 14px;border-radius:8px;font-size:.95rem;color:var(--muted);transition:.2s;cursor:pointer}
+nav a:hover{background:#eef1fb;color:var(--primary)}
+nav a.active{background:var(--primary);color:#fff}
+.user-menu{position:relative}
+.user-btn{display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 10px;border-radius:10px;transition:.2s}
+.user-btn:hover{background:#eef1fb}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem}
+.dropdown{display:none;position:absolute;right:0;top:52px;background:#fff;border-radius:10px;box-shadow:var(--shadow);min-width:180px;overflow:hidden}
+.dropdown.show{display:block}
+.dropdown a{display:block;padding:11px 16px;font-size:.92rem;transition:.15s}
+.dropdown a:hover{background:#eef1fb;color:var(--primary)}
+
+/* ===== PAGES ===== */
+.page{display:none;max-width:1150px;margin:0 auto;padding:32px 24px 60px}
+.page.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-icon{font-size:2.6rem}
+.page h1{font-size:1.9rem;margin:8px 0 6px}
+.subtitle{color:var(--muted);margin-bottom:28px}
+h2{font-size:1.15rem;margin:28px 0 14px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:20px;border-radius:4px;background:var(--primary)}
+
+/* ===== CARDS & GRID ===== */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.grid{display:grid;gap:18px}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.hero{background:linear-gradient(135deg,#1d39c4 0%,#2f54eb 55%,#36cfc9 130%);color:#fff;border-radius:20px;padding:64px 40px;margin-bottom:40px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero h1{font-size:2.3rem;max-width:560px;line-height:1.25}
+.hero p{margin:14px 0 26px;opacity:.9;max-width:480px}
+.btn{display:inline-block;padding:12px 26px;border-radius:10px;border:none;cursor:pointer;font-size:.95rem;font-weight:600;transition:.2s}
+.btn-primary{background:#fff;color:var(--primary)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn-solid{background:var(--primary);color:#fff}
+.btn-solid:hover{background:var(--primary-dark)}
+.btn-ghost{background:#eef1fb;color:var(--primary)}
+.btn-ghost:hover{background:#dde4fa}
+.feature{text-align:center;transition:.25s}
+.feature:hover{transform:translateY(-5px)}
+.feature .f-icon{font-size:2.2rem;margin-bottom:12px}
+.feature h3{font-size:1.05rem;margin-bottom:8px}
+.feature p{color:var(--muted);font-size:.9rem;line-height:1.5}
+
+/* ===== DATA / TABLES ===== */
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600}
+.badge.active{background:#e6f7ea;color:var(--green)}
+.badge.closed{background:#eceff4;color:var(--muted)}
+.badge.late{background:#fff0f0;color:var(--red)}
+.badge.wait{background:#fff7e6;color:#d48806}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;padding:10px 12px;color:var(--muted);font-weight:600;border-bottom:2px solid #eef1fb;font-size:.82rem;text-transform:uppercase;letter-spacing:.4px}
+td{padding:12px;border-bottom:1px solid #f0f2f8}
+tbody tr{transition:.15s;cursor:default}
+tbody tr:hover{background:#f8f9fe}
+.info-list{list-style:none}
+.info-list li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f2f8;font-size:.93rem}
+.info-list li span:first-child{color:var(--muted)}
+.score{font-size:2.6rem;font-weight:800;color:var(--green)}
+
+/* progress bars */
+.progress{height:12px;background:#eef1fb;border-radius:8px;overflow:hidden;margin:10px 0}
+.progress > div{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width 1s ease}
+.progress-row{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+
+/* stat cards */
+.stat .stat-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:12px}
+.stat h3{font-size:1.7rem}
+.stat small{color:var(--muted)}
+.trend{font-size:.8rem;font-weight:600}
+.trend.up{color:var(--green)}
+
+/* bar chart */
+.chart{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:10px}
+.chart .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.chart .bar{width:100%;max-width:44px;background:linear-gradient(180deg,var(--primary),#7aa0ff);border-radius:8px 8px 0 0;transition:height 1s ease;position:relative}
+.chart .bar:hover{opacity:.85}
+.chart .bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--muted);opacity:0;transition:.2s}
+.chart .bar:hover span{opacity:1}
+.chart label{font-size:.75rem;color:var(--muted)}
+
+/* donut */
+.donut-row{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--green) 0 342deg,#f0f2f8 342deg 360deg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.donut-inner{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem}
+.donut-inner small{color:var(--muted);font-weight:400;font-size:.75rem}
+.legend div{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:6px 0}
+.dot{width:11px;height:11px;border-radius:3px}
+.legend .num{margin-left:auto;color:var(--muted)}
+
+/* filters */
+.filter-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select{padding:10px 14px;border-radius:9px;border:1px solid #dfe3f0;background:#fff;font-size:.9rem;color:var(--ink);outline:none;cursor:pointer}
+select:focus{border-color:var(--primary)}
+
+/* modal */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(20,26,50,.45);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:28px;position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin-bottom:16px}
+.modal .close{position:absolute;top:14px;right:16px;font-size:1.3rem;cursor:pointer;color:var(--muted)}
+.modal table td, .modal table th{padding:8px 6px}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 24px;border-radius:12px;font-size:.9rem;opacity:0;transition:.35s;z-index:200;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{text-align:center;padding:26px;color:var(--muted);font-size:.85rem}
+@media(max-width:760px){
+  nav{display:none}
+  .hero{padding:44px 24px}
+  .hero h1{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">🏦 CreditHistory</div>
+    <nav id="nav">
+      <a data-page="home" class="active">🏠 Главная</a>
+      <a data-page="clients">👤 Клиенты</a>
+      <a data-page="loans">💳 Кредиты</a>
+      <a data-page="history">◷ История</a>
+      <a data-page="stats">📊 Статистика</a>
+    </nav>
+    <div class="user-menu">
+      <div class="user-btn" onclick="toggleMenu(event)">
+        <div class="avatar">ИИ</div><span>Иван Иванов ▾</span>
+      </div>
+      <div class="dropdown" id="userDropdown">
+        <a onclick="go('home')">Личный кабинет</a>
+        <a onclick="go('history')">История платежей</a>
+        <a onclick="toast('Вы вышли из аккаунта (демо)')">Выйти</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ГЛАВНАЯ ================= -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <h1>Управляйте своей кредитной историей</h1>
+    <p>Вся информация о кредитах и платежах в одном месте — удобно, наглядно, безопасно.</p>
+    <button class="btn btn-primary" onclick="go('loans')">Узнать больше →</button>
+  </div>
+  <h2>Основные возможности</h2>
+  <div class="grid grid-4">
+    <div class="card feature" onclick="go('clients')"><div class="f-icon">🧑‍🤝‍🧑</div><h3>Клиенты</h3><p>Управление информацией о клиентах банка.</p></div>
+    <div class="card feature" onclick="go('loans')"><div class="f-icon">💳</div><h3>Кредиты</h3><p>Просмотр информации о кредитах клиентов.</p></div>
+    <div class="card feature" onclick="go('history')"><div class="f-icon">📜</div><h3>История</h3><p>Просмотр истории кредитов и платежей.</p></div>
+    <div class="card feature" onclick="go('stats')"><div class="f-icon">📊</div><h3>Статистика</h3><p>Просмотр финансовой статистики.</p></div>
+  </div>
+  <h2>Личный кабинет</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:10px">Ваши данные</h3>
+      <ul class="info-list">
+        <li><span>ФИО</span><span>Иванов Иван Иванович</span></li>
+        <li><span>Дата рождения</span><span>15.03.1990</span></li>
+        <li><span>Телефон</span><span>+7 (900) 123-45-67</span></li>
+        <li><span>Email</span><span>ivanov@mail.ru</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">Кредитный рейтинг</h3>
+      <div class="score" id="scoreNum">0</div>
+      <span class="badge active">✔ Отличный уровень</span>
+      <p style="color:var(--muted);font-size:.85rem;margin-top:12px">Рейтинг рассчитан на основе истории платежей за последние 36 месяцев.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КЛИЕНТЫ ================= -->
+<section class="page" id="page-clients">
+  <div class="page-icon">👤</div>
+  <h1>Клиенты</h1>
+  <p class="subtitle">Управление информацией о клиентах банка.</p>
+  <div class="filter-row">
+    <input id="clientSearch" placeholder="🔍 Поиск по имени..." oninput="filterClients()" style="padding:10px 14px;border-radius:9px;border:1px solid #dfe3f0;outline:none;min-width:240px">
+  </div>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Клиент</th><th>ID</th><th>Кредитов</th><th>Общая сумма</th><th>Статус</th></tr></thead>
+      <tbody id="clientsBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= КРЕДИТЫ ================= -->
+<section class="page" id="page-loans">
+  <div class="page-icon">💳</div>
+  <h1>Мои кредиты</h1>
+  <p class="subtitle">Здесь вы можете просмотреть информацию о своих кредитах.</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="badge active">Потребительский кредит — Активный</span>
+      <h2 style="margin-top:16px">Сумма кредита</h2>
+      <ul class="info-list">
+        <li><span>Сумма кредита</span><span><b>500 000 ₽</b></span></li>
+        <li><span>Остаток долга</span><span><b>320 000 ₽</b></span></li>
+        <li><span>Ежемесячный платёж</span><span>18 000 ₽</span></li>
+        <li><span>Дата платежа</span><span>30.06.2026</span></li>
+      </ul>
+      <button class="btn btn-solid" style="margin-top:16px" onclick="openModal('loan')">Подробнее</button>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:4px">График платежей</h3>
+      <div class="progress-row"><span>Выплачено</span><span><b>36%</b></span></div>
+      <div class="progress"><div id="payBar" style="width:0"></div></div>
+      <div class="progress-row"><span></span><span>Осталось выплатить: <b>320 000 ₽</b></span></div>
+      <h2 style="margin-top:22px">История кредитов</h2>
+      <table>
+        <thead><tr><th>Дата</th><th>Тип</th><th>Сумма</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr><td>15.06.2023</td><td>Потребительский</td><td>500 000 ₽</td><td><span class="badge active">Активный</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ИСТОРИЯ ================= -->
+<section class="page" id="page-history">
+  <div class="page-icon">◷</div>
+  <h1>История кредитов</h1>
+  <p class="subtitle">Здесь вы можете просмотреть полную историю своих кредитов и платежей.</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:10px">Общая информация</h3>
+      <ul class="info-list">
+        <li><span>Клиент</span><span><b>Иванов Иван Петрович</b></span></li>
+        <li><span>ID клиента</span><span>100245</span></li>
+        <li><span>Дата регистрации</span><span>12.03.2023</span></li>
+        <li><span>Активных кредитов</span><span>2</span></li>
+        <li><span>Закрытых кредитов</span><span>1</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">История выполнения платежей</h3>
+      <div class="donut"><div class="donut-inner">95%<small>вовремя</small></div></div>
+      <ul class="info-list" style="margin-top:14px">
+        <li><span>Всего платежей</span><span>36</span></li>
+        <li><span>Выполнено вовремя</span><span style="color:var(--green);font-weight:600">34</span></li>
+        <li><span>Просрочено</span><span style="color:var(--red);font-weight:600">2</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>💳 История платежей</h2>
+  <div class="card">
+    <div class="filter-row">
+      <select id="filterType" onchange="filterHistory()">
+        <option value="all">Все операции</option>
+        <option value="Платеж">Платеж</option>
+        <option value="Просрочка">Просрочка</option>
+        <option value="Досрочное погашение">Досрочное погашение</option>
+      </select>
+      <select id="filterCredit" onchange="filterHistory()">
+        <option value="all">Все кредиты</option>
+        <option value="Потребительский кредит">Потребительский кредит</option>
+        <option value="Автокредит">Автокредит</option>
+      </select>
+      <button class="btn btn-ghost" onclick="filterHistory()">🔍 Показать</button>
+    </div>
+    <table style="overflow-x:auto">
+      <thead><tr><th>Дата</th><th>Операция</th><th>Описание</th><th>Кредит</th><th>Сумма</th><th>Статус</th></tr></thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+    <p id="noResults" style="display:none;color:var(--muted);text-align:center;padding:20px">Ничего не найдено по выбранным фильтрам.</p>
+  </div>
+
+  <h2>🗄 История кредитов</h2>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Дата выдачи</th><th>Тип кредита</th><th>Сумма</th><th>Срок</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>15.06.2023</td><td>Потребительский кредит</td><td>500 000 ₽</td><td>36 месяцев</td><td><span class="badge active">Активный</span></td></tr>
+        <tr><td>10.03.2021</td><td>Автокредит</td><td>800 000 ₽</td><td>60 месяцев</td><td><span class="badge closed">Закрыт</span></td></tr>
+        <tr><td>20.08.2019</td><td>Ипотека</td><td>2 000 000 ₽</td><td>180 месяцев</td><td><span class="badge closed">Закрыт</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= СТАТИСТИКА ================= -->
+<section class="page" id="page-stats">
+  <div class="page-icon">📊</div>
+  <h1>Статистика</h1>
+  <p class="subtitle">Общая статистика кредитов, клиентов и платежей.</p>
+  <div class="grid grid-4">
+    <div class="card stat"><div class="stat-icon" style="background:#eef1fb">👥</div><h3 class="counter" data-target="250">0</h3><small>Всего клиентов</small><div class="trend up">▲ +12 за месяц</div></div>
+    <div class="card stat"><div class="stat-icon" style="background:#e6f7ff">💳</div><h3 class="counter" data-target="180">0</h3><small>Активные кредиты</small><div class="trend up">▲ +8 за месяц</div></div>
+    <div class="card stat"><div class="stat-icon" style="background:#e6f7ea">✔</div><h3 class="counter" data-target="95">0</h3><small>Закрытые кредиты</small><div class="trend up">▲ +15 за месяц</div></div>
+    <div class="card stat"><div class="stat-icon" style="background:#fff7e6">₽</div><h3>15 млн ₽</h3><small>Общая сумма кредитов</small></div>
+  </div>
+
+  <h2>📊 Статистика кредитов</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="filter-row">
+        <select onchange="toast('Период обновлён (демо)')">
+          <option>За 2026 год</option><option>За 2025 год</option><option>За всё время</option>
+        </select>
+      </div>
+      <ul class="info-list" id="loanTypes">
+        <li><span>Потребительский кредит</span><span><b>75</b></span></li>
+        <li><span>Автокредит</span><span><b>55</b></span></li>
+        <li><span>Ипотека</span><span><b>35</b></span></li>
+        <li><span>Другие кредиты</span><span><b>15</b></span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px">💰 Статистика платежей</h3>
+      <div class="donut-row">
+        <div class="donut"><div class="donut-inner">95%<small>вовремя</small></div></div>
+        <div class="legend" style="flex:1">
+          <div><span class="dot" style="background:var(--green)"></span>Выполнено вовремя<span class="num">340</span></div>
+          <div><span class="dot" style="background:var(--red)"></span>Просрочено<span class="num">18</span></div>
+          <div><span class="dot" style="background:#f0f2f8"></span>Ожидается<span class="num">22</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>📈 Количество выданных кредитов по месяцам</h2>
+  <div class="card">
+    <div class="chart" id="chart"></div>
+  </div>
+
+  <h2>📋 Последние операции</h2>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Дата</th><th>Клиент</th><th>Операция</th><th>Сумма</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>12.12.2026</td><td>Иванов Иван</td><td>Выдача кредита</td><td>500 000 ₽</td><td><span class="badge active">Выполнено</span></td></tr>
+        <tr><td>10.12.2026</td><td>Петров Алексей</td><td>Платеж по кредиту</td><td>18 000 ₽</td><td><span class="badge active">Выполнено</span></td></tr>
+        <tr><td>08.12.2026</td><td>Сидорова Мария</td><td>Платеж по кредиту</td><td>25 000 ₽</td><td><span class="badge late">Просрочено</span></td></tr>
+        <tr><td>05.12.2026</td><td>Кузнецов Дмитрий</td><td>Закрытие кредита</td><td>300 000 ₽</td><td><span class="badge active">Выполнено</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= МОДАЛКА ================= -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <span class="close" onclick="closeModal()">✕</span>
+    <h3>💳 Потребительский кредит</h3>
+    <table>
+      <tr><td style="color:var(--muted)">Дата выдачи</td><td>15.06.2023</td></tr>
+      <tr><td style="color:var(--muted)">Сумма</td><td>500 000 ₽</td></tr>
+      <tr><td style="color:var(--muted)">Ставка</td><td>14,5% годовых</td></tr>
+      <tr><td style="color:var(--muted)">Срок</td><td>36 месяцев</td></tr>
+      <tr><td style="color:var(--muted)">Остаток долга</td><td><b>320 000 ₽</b></td></tr>
+      <tr><td style="color:var(--muted)">Следующий платёж</td><td>30.06.2026 — 18 000 ₽</td></tr>
+      <tr><td style="color:var(--muted)">Статус</td><td><span class="badge active">Активный</span></td></tr>
+    </table>
+    <button class="btn btn-solid" style="margin-top:18px;width:100%" onclick="closeModal();toast('Заявка на досрочное погашение отправлена (демо)')">Досрочно погасить</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>@ CreditHistory — Ваши данные защищены и используются только в целях безопасности.</footer>
+
+<script>
+/* ---------- Данные ---------- */
+const history = [
+  {d:"05.12.2026", op:"Платеж", desc:"Ежемесячный платеж", cr:"Потребительский кредит", sum:"18 000 ₽", st:"Выполнен"},
+  {d:"05.11.2026", op:"Платеж", desc:"Ежемесячный платеж", cr:"Потребительский кредит", sum:"18 000 ₽", st:"Выполнен"},
+  {d:"10.10.2026", op:"Платеж", desc:"Ежемесячный платеж", cr:"Автокредит", sum:"25 000 ₽", st:"Выполнен"},
+  {d:"05.09.2026", op:"Платеж", desc:"Ежемесячный платеж", cr:"Потребительский кредит", sum:"18 000 ₽", st:"Выполнен"},
+  {d:"05.08.2026", op:"Платеж", desc:"Ежемесячный платеж", cr:"Автокредит", sum:"25 000 ₽", st:"Выполнен"},
+  {d:"10.07.2026", op:"Просрочка", desc:"Платеж с задержкой (5 дней)", cr:"Потребительский кредит", sum:"18 000 ₽", st:"Просрочен"},
+  {d:"05.06.2026", op:"Платеж", desc:"Ежемесячный платеж", cr:"Потребительский кредит", sum:"18 000 ₽", st:"Выполнен"},
+  {d:"05.05.2026", op:"Досрочное погашение", desc:"Частичное погашение", cr:"Автокредит", sum:"50 000 ₽", st:"Выполнен"}
+];
+const clients = [
+  {n:"Иванов Иван", id:"100245", c:3, s:"3 300 000 ₽", st:"active", stt:"Активный"},
+  {n:"Петров Алексей", id:"100246", c:2, s:"680 000 ₽", st:"active", stt:"Активный"},
+  {n:"Сидорова Мария", id:"100247", c:1, s:"450 000 ₽", st:"late", stt:"Просрочка"},
+  {n:"Кузнецов Дмитрий", id:"100248", c:2, s:"1 100 000 ₽", st:"closed", stt:"Закрыт"},
+  {n:"Смирнова Ольга", id:"100249", c:4, s:"2 750 000 ₽", st:"active", stt:"Активный"},
+  {n:"Волков Андрей", id:"100250", c:1, s:"900 000 ₽", st:"closed", stt:"Закрыт"}
+];
+const badgeCls = {"Выполнен":"active","Просрочен":"late","Активный":"active","Закрыт":"closed","Просрочка":"late"};
+
+/* ---------- Рендер истории ---------- */
+function renderHistory(list){
+  const tb = document.getElementById("historyBody");
+  tb.innerHTML = list.map(r=>`<tr>
+    <td>${r.d}</td><td>${r.op}</td><td>${r.desc}</td><td>${r.cr}</td>
+    <td><b>${r.sum}</b></td><td><span class="badge ${badgeCls[r.st]}">${r.st}</span></td></tr>`).join("");
+  document.getElementById("noResults").style.display = list.length ? "none" : "block";
+}
+function filterHistory(){
+  const t = document.getElementById("filterType").value;
+  const c = document.getElementById("filterCredit").value;
+  renderHistory(history.filter(r => (t==="all"||r.op===t) && (c==="all"||r.cr===c)));
+}
+
+/* ---------- Рендер клиентов ---------- */
+function renderClients(list){
+  document.getElementById("clientsBody").innerHTML = list.map(c=>`<tr>
+    <td><b>${c.n}</b></td><td>${c.id}</td><td>${c.c}</td><td>${c.s}</td>
+    <td><span class="badge ${c.st}">${c.stt}</span></td></tr>`).join("");
+}
+function filterClients(){
+  const q = document.getElementById("clientSearch").value.toLowerCase();
+  renderClients(clients.filter(c=>c.n.toLowerCase().includes(q)));
+}
+
+/* ---------- Навигация ---------- */
+function go(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page-"+page).classList.add("active");
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active", a.dataset.page===page));
+  document.getElementById("userDropdown").classList.remove("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="stats") runStatsAnimations();
+  if(page==="loans") setTimeout(()=>document.getElementById("payBar").style.width="64%",200);
+  if(page==="home") animateScore();
+}
+document.getElementById("nav").addEventListener("click", e=>{
+  const a = e.target.closest("a"); if(a) go(a.dataset.page);
+});
+
+/* ---------- Меню, модалка, toast ---------- */
+function toggleMenu(e){ e.stopPropagation(); document.getElementById("userDropdown").classList.toggle("show"); }
+document.addEventListener("click", ()=>document.getElementById("userDropdown").classList.remove("show"));
+function openModal(){ document.getElementById("modalBg").classList.add("show"); }
+function closeModal(){ document.getElementById("modalBg").classList.remove("show"); }
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* ---------- Анимации статистики ---------- */
+let statsDone = false;
+function runStatsAnimations(){
+  document.querySelectorAll("#page-stats .counter").forEach(el=>{
+    const target = +el.dataset.target; let cur = 0;
+    const step = Math.max(1, Math.round(target/40));
+    const iv = setInterval(()=>{ cur = Math.min(target, cur+step); el.textContent = cur; if(cur>=target) clearInterval(iv); }, 25);
+  });
+  drawChart();
+}
+function drawChart(){
+  const months=["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"];
+  const vals=[12,15,10,18,22,17,25,20,28,24,30,26];
+  const chart = document.getElementById("chart");
+  if(chart.dataset.drawn) return;
+  chart.innerHTML = months.map((m,i)=>`
+    <div class="bar-wrap"><div class="bar" style="height:0" data-h="${(vals[i]/30)*100}"><span>${vals[i]}</span></div><label>${m}</label></div>`).join("");
+  setTimeout(()=>chart.querySelectorAll(".bar").forEach(b=>b.style.height=b.dataset.h+"%"),100);
+  chart.dataset.drawn = "1";
+}
+function animateScore(){
+  const el = document.getElementById("scoreNum"); if(el.dataset.done) return;
+  let cur=0; const iv=setInterval(()=>{cur+=10; el.textContent=Math.min(cur,780); if(cur>=780)clearInterval(iv);},30);
+  el.dataset.done="1";
+}
+
+/* ---------- Инициализация ---------- */
+renderHistory(history);
+renderClients(clients);
+document.getElementById("payBar").style.width="0";
+</script>
+</body>
+</html>
