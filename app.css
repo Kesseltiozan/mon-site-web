@@ -32,7 +32,7 @@ body{
   min-height:100vh;
   font-family:var(--font-body);
   color:var(--ink);
-  background:#fefefe;
+  background:linear-gradient(135deg,#102b50 0%,#182a3d 55%,#080f1c 100%) fixed;
   line-height:1.5;
 }
 ::selection{background:var(--teal);color:#04223f}
